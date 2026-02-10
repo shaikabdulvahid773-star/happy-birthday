@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { margin: 0; }
+  </style>
+</head>
+<body>
+<audio id="bgSong" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const song = document.getElementById("bgSong");
+
+  // If song was playing before, resume
+  const savedTime = localStorage.getItem("songTime");
+  if (savedTime) song.currentTime = savedTime;
+
+  // Start playing (after first user click anywhere)
+  document.body.addEventListener("click", () => {
+    song.play();
+  });
+
+  // Save time every second
+  setInterval(() => {
+    localStorage.setItem("songTime", song.currentTime);
+  }, 1000);
+</script>
+</body>
+</html>
